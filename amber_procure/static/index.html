@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amber Procure · Procurement specialists</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 9v14l-12 7L4 23V9z" fill="#f5a524"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#0b1220"/><circle cx="16" cy="16" r="2.6" fill="#f5a524"/></svg>
+    <div>
+      <div class="brand-name">Amber Procure</div>
+      <div class="brand-sub">Spec compliance &amp; bid leveling specialists for Amber</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="modeChip" class="chip" type="button"></button>
+    <button id="btnSim" class="btn ghost">Run simulated</button>
+    <button id="btnLive" class="btn primary"><span class="dot"></span>Run live on Claude</button>
+  </div>
+</header>
+
+<div id="simBanner" class="sim-banner" hidden>
+  Simulated run: the model's answers are pre-written for this sample (no API call). Source verification, rules, gap costs, schedule check and ranking are real code.
+</div>
+
+<main id="app">
+  <section class="context" id="context"></section>
+
+  <section class="hero">
+    <div class="card decision" id="decision"></div>
+    <div class="card trust" id="trust"></div>
+  </section>
+
+  <section class="pipeline" id="pipeline"></section>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="overview" class="active">Overview</button>
+    <button role="tab" data-tab="leveling">Bid leveling</button>
+    <button role="tab" data-tab="compliance">Submittal compliance</button>
+    <button role="tab" data-tab="audit">Audit trail</button>
+    <button role="tab" data-tab="api">Agent API (MCP)</button>
+  </nav>
+
+  <section class="tab" id="tab-overview"></section>
+  <section class="tab" id="tab-leveling" hidden></section>
+  <section class="tab" id="tab-compliance" hidden></section>
+  <section class="tab" id="tab-audit" hidden></section>
+  <section class="tab" id="tab-api" hidden></section>
+</main>
+
+<div id="empty" class="empty" hidden>
+  <h2>No run yet</h2>
+  <p>Press <b>Run live on Claude</b> to review the sample package, or <b>Run simulated</b> to see the flow without an API key.</p>
+</div>
+
+<!-- run progress -->
+<div id="runOverlay" class="overlay" hidden>
+  <div class="run-card">
+    <div class="run-head"><div class="spinner"></div><div><h3 id="runTitle">Running review</h3><div class="muted" id="runElapsed">0 s</div></div></div>
+    <ol class="steps" id="runSteps"></ol>
+    <pre class="run-log" id="runLog"></pre>
+    <div id="runError" class="run-error" hidden></div>
+    <button id="runClose" class="btn ghost" hidden>Close</button>
+  </div>
+</div>
+
+<!-- source viewer -->
+<div id="docOverlay" class="overlay" hidden>
+  <div class="doc-card" role="dialog" aria-modal="true" aria-labelledby="docTitle">
+    <div class="doc-head">
+      <div><div class="eyebrow">Source document</div><h3 id="docTitle"></h3><div class="muted" id="docPath"></div></div>
+      <button class="icon-btn" id="docClose" aria-label="Close">&times;</button>
+    </div>
+    <div id="docVerdict" class="doc-verdict"></div>
+    <div class="doc-body" id="docBody"></div>
+  </div>
+</div>
+
+<div id="tip" class="tip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
